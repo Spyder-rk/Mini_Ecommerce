@@ -1,0 +1,100 @@
+
+
+module.exports = {
+
+
+  // ADD TO CART
+  async addToCart(ctx) {
+  try {
+    const user = ctx.state.user;              //Ye JWT middleware ne pehle hi set kar diya hota hai. isme user.id, user.username, user.email hota hai. agar user login nahi hota toh undefined hota
+    const { productId } = ctx.request.body;
+
+    if (!productId) {
+      return ctx.badRequest('productId is required');
+    }
+
+    const carts = await strapi.entityService.findMany(
+      'api::cart.cart',
+      {
+        filters: { user: user.id },
+        populate: { products: true },
+      }
+    );
+
+    let cart = carts[0];
+
+    if (!cart) {
+      // CREATE
+      cart = await strapi.entityService.create('api::cart.cart', {
+        data: {
+          user: user.id,
+          products: {
+            set: [productId],
+          },
+          quantities: {
+            [productId]: 1,
+          },
+        },
+      });
+    } else {
+      // UPDATE
+      const quantities = cart.quantities || {};
+
+      quantities[productId] = (quantities[productId] || 0) + 1;
+
+      const existingProductIds = cart.products.map(p => p.id);
+
+      cart = await strapi.entityService.update(
+        'api::cart.cart',
+        cart.id,
+        {
+          data: {
+            products: {
+              set: existingProductIds.includes(productId)
+                ? existingProductIds
+                : [...existingProductIds, productId],
+            },
+            quantities,
+          },
+        }
+      );
+    }
+
+    ctx.send({
+      success: true,
+      message: 'Product added to cart',
+    });
+
+  } catch (error) {
+    ctx.internalServerError(error.message);
+  }
+},
+
+
+  // VIEW CART
+
+  async viewCart(ctx) {
+    try {
+      const user = ctx.state.user;
+
+      const carts = await strapi.entityService.findMany(
+        'api::cart.cart',
+        {
+          filters: { user: user.id },
+          populate: { products: true },
+        }
+      );
+
+      let cart = carts[0];
+
+      return ctx.send({
+        data: cart
+      })
+
+ } catch (error) {
+      ctx.internalServerError(error.message);
+    }
+  },
+
+};
+
