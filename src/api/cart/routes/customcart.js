@@ -18,6 +18,14 @@ module.exports = {
         auth: {},
       },
     },
+        {
+      method: 'DELETE',
+      path: '/customcart/remove',
+      handler: 'customcart.removeFromCart',
+      config: {
+        auth: {},
+      },
+    }
   ],
 };
 //cusotm-cart.js

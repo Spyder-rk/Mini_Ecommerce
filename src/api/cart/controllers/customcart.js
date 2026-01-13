@@ -96,5 +96,114 @@ module.exports = {
     }
   },
 
+
+// REMOVE FROM CART
+// async removeFromCart(ctx) {
+//     try {
+//       const user = ctx.state.user;
+//       const productId = ctx.request.productId;
+
+//       if (!productId) {
+//         return ctx.badRequest('productId is required');
+//       }
+
+//       const carts = await strapi.entityService.findMany(
+//         'api::cart.cart',
+//         { filters: { user: user.id } }
+//       );
+
+//       const cart = carts[0];
+
+//       if (!cart || !cart.quantities || !cart.quantities[productId]) {
+//         return ctx.send({
+//           success: true,
+//           message: 'Product not in cart',
+//         });
+//       }
+
+//       const quantities = cart.quantities;
+
+//       // quantity minus
+//       quantities[productId] -= 1;
+
+//       // agar 0 ho gaya toh key delete
+//       if (quantities[productId] <= 0) {
+//         delete quantities[productId];
+//       }
+
+//       await strapi.entityService.update(
+//         'api::cart.cart',
+//         cart.id,
+//         {
+//           data: { quantities },
+//         }
+//       );
+
+//       ctx.send({
+//         success: true,
+//         message: 'Product removed from cart',
+//       });
+
+//     } catch (error) {
+//       ctx.internalServerError(error.message);
+//     }
+//   },
+
+
+
+
+
+
+async removeFromCart(ctx) {
+  try {
+    const user = ctx.state.user;
+
+    const productId = ctx.query.productId;
+
+    if (!productId) {
+      return ctx.badRequest('productId is required');
+    }
+
+    const carts = await strapi.entityService.findMany(
+      'api::cart.cart',
+      { filters: { user: user.id } }
+    );
+
+    const cart = carts[0];
+
+    if (!cart || !cart.quantities || !cart.quantities[productId]) {
+      return ctx.send({
+        success: true,
+        message: 'Product not in cart',
+      });
+    }
+
+    const quantities = cart.quantities;
+    quantities[productId] -= 1;
+
+    if (quantities[productId] <= 0) {
+      delete quantities[productId];
+    }
+
+    await strapi.entityService.update(
+      'api::cart.cart',
+      cart.id,
+      { data: { quantities } }
+    );
+
+    ctx.send({
+      success: true,
+      message: 'Product removed from cart',
+    });
+
+  } catch (error) {
+    ctx.internalServerError(error.message);
+  }
+}
+
 };
+
+
+
+
 
