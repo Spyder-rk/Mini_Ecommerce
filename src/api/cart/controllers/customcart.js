@@ -201,9 +201,4 @@ async removeFromCart(ctx) {
   }
 }
 
-};
-
-
-
-
-
+};   
