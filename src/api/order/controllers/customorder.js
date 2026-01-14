@@ -80,4 +80,28 @@ module.exports = {
     }
   },
 
+
+  async myOrders(ctx) {
+  try {
+    const user = ctx.state.user;
+
+    const orders = await strapi.entityService.findMany(
+      'api::order.order',
+      {
+        filters: { user: user.id },
+        sort: { createdAt: 'desc' },
+      }
+    );
+
+    return ctx.send({
+      success: true,
+      orders,
+    });
+
+  } catch (error) {
+    ctx.internalServerError(error.message);
+  }
+}
+
+
 };
