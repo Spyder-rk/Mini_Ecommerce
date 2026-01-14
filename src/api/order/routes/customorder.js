@@ -8,5 +8,12 @@ module.exports = {
       handler: 'customorder.placeOrder',
       config: { auth: {} },
     },
+    {
+      method: 'GET',
+      path: '/customorders/place',
+      handler: 'customorder.placeOrder',
+      config: { auth: {} },
+    },
+
   ],
 };

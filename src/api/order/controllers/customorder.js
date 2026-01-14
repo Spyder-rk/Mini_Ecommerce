@@ -1,5 +1,3 @@
-
-
 module.exports = {
 
   async placeOrder(ctx) {
@@ -20,14 +18,39 @@ module.exports = {
         return ctx.badRequest('Cart not found');
       }
 
+      //agar cart.items empty hai
+      let orderItems = cart.items;
+
+      if (!orderItems || orderItems.length === 0) {
+        orderItems = [];
+
+        if (cart.quantities) {
+          for (const productId in cart.quantities) {
+            const product = await strapi.entityService.findOne(
+              'api::product.product',
+              productId
+            );
+
+            if (!product) continue;
+
+            orderItems.push({
+              productId: product.id,
+              name: product.NameOfProduct || product.name,
+              price: product.price,
+              quantity: cart.quantities[productId],
+            });
+          }
+        }
+      }
+
       //  creating order
       const order = await strapi.entityService.create(
         'api::order.order',
         {
           data: {
             user: user.id,
-            cart: cart.id,      // relation of cart with user(One to one)
-            items: cart.items || [],
+            cart: cart.id,
+            items: orderItems || [],
             orderStatus: 'placed',
           },
         }
@@ -49,6 +72,7 @@ module.exports = {
         success: true,
         message: 'Order placed successfully',
         orderId: order.id,
+        items: order.items
       });
 
     } catch (error) {
