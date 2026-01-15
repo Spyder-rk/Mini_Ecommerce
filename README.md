@@ -1,61 +1,197 @@
-# 🚀 Getting started with Strapi
+# 🛒 Mini E-Commerce Backend Project
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+A simple **E-commerce backend application** built using **Strapi** and **Node.js** to understand real-world backend development concepts such as authentication, REST APIs, cart management, and order processing.
 
-### `develop`
-
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
-
-```
-npm run develop
-# or
-yarn develop
-```
-
-### `start`
-
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
-
-```
-npm run start
-# or
-yarn start
-```
-
-### `build`
-
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
-
-```
-npm run build
-# or
-yarn build
-```
-
-## ⚙️ Deployment
-
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
-
-```
-yarn strapi deploy
-```
-
-## 📚 Learn more
-
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
-
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
-
-## ✨ Community
-
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
+This project focuses only on **backend logic** and API workflows.
 
 ---
 
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+##  Project Objective
+
+To build a mini E-commerce backend system that demonstrates:
+
+- JWT-based user authentication
+- Product management using APIs
+- Cart as a temporary workspace
+- Order placement with snapshot-based storage
+
+---
+
+##  Tech Stack
+
+
+| Runtime: Node.js 
+| Backend/CMS: Strapi 
+| Database: MySQL 
+| DB Tool: MySQL Workbench
+| API Testing: Postman
+| Authentication: JWT |
+| Environment: Local
+
+---
+
+## 🔑 Core Features
+
+### 👤 User Module
+- User registration
+- User login
+- JWT-based authentication
+
+---
+
+### 📦 Product Module
+- Create product
+- View product list
+- View single product
+- Update product
+- Delete product
+
+---
+
+### 🛒 Cart Module
+- Add product to cart
+- Remove product from cart
+- View cart items
+- Cart stores product and quantity temporarily
+
+---
+
+### 🧾 Order Module
+- Place order
+- Order stores a **snapshot** of purchased items (product + quantity)
+- Cart is cleared after order placement
+- View user orders
+
+---
+
+## 🧠 Project Architecture (Important)
+
+- **Cart** is treated as a **temporary workspace**
+- **Order** is treated as a **permanent record**
+- Orders store a **snapshot of items** instead of live product relations  
+  (to preserve historical accuracy even if product data changes later)
+
+---
+
+## 🔐 Authentication
+
+Protected APIs require a JWT token.
+
+
+
+---
+
+## 🧪 API Testing
+
+- All APIs are tested using **Postman**
+- A Postman collection is maintained for:
+  - Auth
+  - Product
+  - Cart
+  - Order
+
+---
+
+## ⚙ Environment Setup
+
+Create a `.env` file with the following variables:
+
+DATABASE_HOST=localhost
+DATABASE_PORT=3306
+DATABASE_NAME=mini_ecommerce
+DATABASE_USERNAME=root/custom user
+DATABASE_PASSWORD=your_password
+
+
+---
+
+## ▶ How to Run the Project
+
+1. Install dependencies
+```bash
+npm install
+
+#Start the Strapi server
+
+npm run develop
+
+
+#Open Admin Panel
+
+http://localhost:1337/admin
+
+
+#📘 Learning Outcomes
+
+Understanding RESTful API design
+
+JWT authentication flow
+
+Cart vs Order lifecycle
+
+Snapshot-based order storage
+
+Backend architecture using Strapi
+
+---
+## API END-POINTS ## -----
+
+YOU CAN CHECK IF ANY CHANGES OR CHANGES IN PERMISSION IN YOUR STRAPI User&Permission plugin
+
+AUTH through token generated during registration(by Bearer-Token). Except view product all the servies aur api should need authentication.
+
+1.USER REGISTRATION:    POST: /api/auth/local/register
+   BODY: JSON: { "username": "your_uder",
+   "email": "youremail",
+   "password": "your_password"}
+
+#this will create a jwt token which will be used in cart and order for auth of the user
+
+
+2.ADD PRODUCT:    POST:   /api/products
+    BODY:(in JSON):  {
+  "data": {
+    "NameOfProduct": "product name",
+    "Description": "description of product",
+    "Price": amout here,
+    "Stock": number of stock here,
+    "Category": "type of product" } }
+
+
+
+
+3.VIEW PRODUCT: GET:  /api/products
+
+
+4.ADD TO CART: POST:  /api/customcart/add
+   BODY(in JSON):  {
+  "productId": here the id of the product 
+}
+
+
+5.VIEW CART:  GET:   /api/customcart
+
+
+
+6.REMOVE FROM CART:   DELETE:   /api/customcart/remove?productId=write the id of product
+
+
+
+7.ORDER PLACE:  POST: /api/customorders/place
+
+
+
+8.VIEW PLACED ORDER:  GET:   /api/customorders
+
+
+
+### When you use custom router/controller/services create another file dont place your code in the default file, It will override the default APIs.
+
+
+
+
+ 
+
+
+
+
