@@ -13,6 +13,24 @@ module.exports = {
       return ctx.badRequest('productId is required');
     }
 
+
+    // product fetch
+const product = await strapi.entityService.findOne(
+  'api::product.product',
+  productId
+);
+
+if (!product) {
+  return ctx.badRequest('Product not found');
+}
+
+if (product.Stock <= 0) {
+  return ctx.badRequest('Product is out of stock');
+}
+
+
+
+
     const carts = await strapi.entityService.findMany(
       'api::cart.cart',
       {

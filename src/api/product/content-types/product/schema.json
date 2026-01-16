@@ -15,10 +15,7 @@
       "type": "string",
       "required": true
     },
-    "Description": {
-      "type": "blocks"
-    },
-    "Price": {
+    "price": {
       "type": "decimal",
       "required": true
     },
@@ -35,6 +32,9 @@
     "Category": {
       "type": "string",
       "required": true
+    },
+    "Description": {
+      "type": "text"
     }
   }
 }

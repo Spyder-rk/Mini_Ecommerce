@@ -31,6 +31,14 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::cart.cart"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "totalAmount": {
+      "type": "decimal"
     }
   }
 }

@@ -23,6 +23,11 @@
     },
     "quantities": {
       "type": "json"
+    },
+    "admin_users": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "admin::user"
     }
   }
 }
