@@ -129,7 +129,6 @@ module.exports = {
         return ctx.badRequest('Cart not found');
       }
 
-      // Initialize Total Amount
       let totalAmount = 0;
 
       // agar cart.items empty hai
@@ -177,7 +176,7 @@ module.exports = {
             user: user.id,
             cart: cart.id,
             items: orderItems || [],
-            totalAmount: totalAmount, // total Amount
+            totalAmount: totalAmount, 
             orderStatus: 'placed',
           },
         }
@@ -216,21 +215,22 @@ if (cart.quantities) {
 
       // clearing cart after orderPlaced
       await strapi.entityService.update(
-        'api::cart.cart',
-        cart.id,
-        {
-          data: {
-            quantities: {},
-            items: [],
-          },
-        }
-      );
+  'api::cart.cart',
+  cart.id,
+  {
+    data: {
+      quantities: {},
+      items: [],              
+      products: { set: [] }   
+    },
+  }
+);
 
       return ctx.send({
         success: true,
         message: 'Order placed successfully, will be delivered in 5 days',
         orderId: order.id,
-        totalAmount: totalAmount, // Optional: returning total in response
+        totalAmount: totalAmount,
         items: order.items
       });
 

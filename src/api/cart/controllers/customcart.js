@@ -91,25 +91,72 @@ if (product.Stock <= 0) {
 
   // VIEW CART
 
+//   async viewCart(ctx) {
+//     try {
+//       const user = ctx.state.user;
+
+//       const carts = await strapi.entityService.findMany(
+//         'api::cart.cart',
+//         {
+//           filters: { user: user.id },
+//           populate: { products: true },
+//         }
+//       );
+
+//       let cart = carts[0];
+
+//       return ctx.send({
+//         data: cart
+//       })
+
+//  } catch (error) {
+//       ctx.internalServerError(error.message);
+//     }
+//   },
+
+
+  // VIEW CART
   async viewCart(ctx) {
     try {
       const user = ctx.state.user;
+
 
       const carts = await strapi.entityService.findMany(
         'api::cart.cart',
         {
           filters: { user: user.id },
-          populate: { products: true },
+          populate: { products: true }, 
         }
       );
 
       let cart = carts[0];
 
+      
+      if (!cart) {
+        return ctx.send({ data: null });
+      }
+
+
+      if (cart.products && cart.products.length > 0) {
+        
+        cart.products = cart.products.map((product) => {
+          return {
+            id: product.id,
+            // Sirf yeh sab fields user ko dikhengi
+            NameOfProduct: product.NameOfProduct || product.name,
+            price: product.price,
+            Description: product.Description || "No description",
+            image: product.image || null,
+          };
+        });
+      }
+
+      
       return ctx.send({
         data: cart
-      })
+      });
 
- } catch (error) {
+    } catch (error) {
       ctx.internalServerError(error.message);
     }
   },
