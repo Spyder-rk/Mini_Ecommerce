@@ -29,7 +29,7 @@ module.exports = {
         isAdmin = true;
       }
       
-      // If Admin, then show every detail
+      // if Admin, then show every detail
       if (isAdmin === true) {
         return ctx.send({
           success: true,
