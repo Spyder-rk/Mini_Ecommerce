@@ -18,7 +18,7 @@ module.exports = {
       if (user && user.role && user.role.name === 'Super Admin') {
         isAdmin = true;
       }
-
+ 
       // if User Login hai aur Role Admin hai
       if (user && user.role && user.role.name === 'Admin') {
         isAdmin = true;

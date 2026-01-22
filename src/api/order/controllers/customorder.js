@@ -194,7 +194,7 @@ Order ID: ${order.id}
 
 Thank you for shopping with us.`,
   html: `
-    <h3>Order Confirmed 🎉</h3>
+    <h3>Order Confirmed, and will be delivered with in 5 days</h3>
     <p>Your order has been placed successfully.</p>
     <p><b>Order ID:</b> ${order.id}</p>
     <p>Thank you for shopping with us.</p>
@@ -258,6 +258,7 @@ if (cart.quantities) {
     }
   },
 
+  //View Orders
 
   async myOrders(ctx) {
     try {

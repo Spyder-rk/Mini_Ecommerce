@@ -7,7 +7,7 @@ module.exports = {
       config: {
 policies:[]
         // auth: true, // Isse 'false' rakha hai taaki bina login wale bhi dekh sakein. 
-                     // Agar sirf login walon ke liye chahiye to remove this line.
+                     // Agar sirf login walon ke liye chahiye, then we have to remove this line.
       },
     },
   ],
