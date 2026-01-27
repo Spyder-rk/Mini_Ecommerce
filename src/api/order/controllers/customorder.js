@@ -186,21 +186,9 @@ module.exports = {
       
 
       //Email plug in attatched(email will be sent for placed orders)
+      //attached by lifecycle
 
-// await strapi.plugin('email').service('email').send({
-//   to: user.email,
-//   subject: 'Order Confirmed 🎉',
-//   text: `Your order has been placed successfully, and will be delivered with in 5 days.
-// Order ID: ${order.id}
 
-// Thank you for shopping with us.`,
-//   html: `
-//     <h3>Order Confirmed, and will be delivered with in 5 days</h3>
-//     <p>Your order has been placed successfully.</p>
-//     <p><b>Order ID:</b> ${order.id}</p>
-//     <p>Thank you for shopping with us.</p>
-//   `
-// });
 
 
 //  Reduce stock for ordered products

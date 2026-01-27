@@ -1,12 +1,52 @@
 'use strict';
 
+const { filter } = require("../../../../config/middlewares");
+
 module.exports = {
   async accessType(ctx) {
     try {
       // products Fetch
+      const {search} = ctx.query;
+      const isNumber = !isNaN(Number(search)); //it required because for number sql dont understand NaN so
       const products = await strapi.entityService.findMany('api::product.product', {
         sort: { createdAt: 'desc' },
+
+        // filters: search ? {
+        //   NameOfProduct:{
+        //     $containsi: search,
+        //   },
+         
+        // } : {}     //yeh ek filter keliye hai
+        
+
+        filters: search ?
+        {
+          $or: [
+            {
+              NameOfProduct:{$containsi: search},
+            },
+            {
+              Description:{$containsi: search},
+            },
+            {
+              Category:{$containsi: search},
+            },
+            
+            ...(isNumber ?
+               [{id:{$eq:Number(search)} },
+                // {price:{$eq:Number(search)}}  ////price  should match exact value otherwise not showing anything
+               ] : [])   // specific id search is not available here, search for global.
+            
+          ]
+        } : {},
+
+
+
       });
+
+      if(search && products.length === 0){
+        return ctx.badRequest(`No products found for "${search}"`)
+      }
 
       // identifying user
       const user = ctx.state.user;
