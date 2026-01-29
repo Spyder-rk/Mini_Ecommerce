@@ -10,8 +10,14 @@ module.exports = {
     },
     {
       method: 'GET',
-      path: '/customorders',
+      path: '/customorders/orders',
       handler: 'customorder.myOrders',
+      config: { auth: {} },
+    },
+    {
+      method: 'PUT',
+      path: '/customorders/:id/cancel',
+      handler: 'customorder.cancelOrder',
       config: { auth: {} },
     },
 

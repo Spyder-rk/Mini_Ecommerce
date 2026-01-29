@@ -269,5 +269,83 @@ if (cart.quantities) {
     } catch (error) {
       ctx.internalServerError(error.message);
     }
+  },
+
+
+
+  //CANCEL ORDER/////////////////
+
+  async cancelOrder(ctx){
+    try {
+      const user = ctx.state.user;
+      const {id} = ctx.params;
+
+      if(!user){
+        return ctx.unauthorized('Login required')
+      }
+
+      const order = await strapi.entityService.findOne(
+        'api::order.order',
+        id,
+        {
+          populate:['user'],
+        }
+      );
+      if(!order){
+        return ctx.notFound('order not found')
+      }
+
+      if(order.user.id !== user.id){
+        return ctx.forbidden('Access denied for wrong user')
+      }
+
+      //order status check(if not placed then no cancel)
+      if(order.orderStatus !== 'placed'){
+        return ctx.badRequest('Order cancellation not allowed')
+      }
+
+      //Cancel Order
+      const updatedOrder = await strapi.entityService.update(
+        'api::order.order',
+        id,
+        {
+          data:{
+            orderStatus:'cancelled'
+          }
+        }
+      );
+
+      //restock after cancellation
+      if(order.items && order.items.length > 0){
+        for(const item of order.items){
+          const product = await strapi.entityService.findOne(
+            'api::product.product',
+            item.productId
+          );
+          if(!product)continue;
+
+          await strapi.entityService.update(
+            'api::product.product',
+            item.productId,
+            {
+              data:{
+                Stock:product.Stock + item.quantity,
+              }
+            }
+          )
+        }
+      }
+
+      return ctx.send({
+        success:true,
+        message:'Order cancelled successfully',
+        orderId:updatedOrder.id,
+        orderStatus:updatedOrder.orderStatus
+      });
+
+
+    } catch (error) {
+      ctx.internalServerError(error.message)
+    }
   }
 };

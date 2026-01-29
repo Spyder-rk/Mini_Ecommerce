@@ -24,7 +24,8 @@
       "enum": [
         "placed",
         "shipped",
-        "delivered"
+        "delivered",
+        "cancelled"
       ]
     },
     "cart": {
