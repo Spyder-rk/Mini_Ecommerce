@@ -7,6 +7,7 @@ module.exports = {
   async addToCart(ctx) {
   try {
     const user = ctx.state.user;              //Ye JWT middleware ne pehle hi set kar diya hota hai. isme user.id, user.username, user.email hota hai. agar user login nahi hota toh undefined hota
+    
     const { productId, quantity } = ctx.request.body;
     const qtyToAdd = quantity && quantity > 0 ? quantity : 1;
 

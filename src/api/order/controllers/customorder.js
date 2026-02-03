@@ -300,7 +300,7 @@ if (cart.quantities) {
       }
 
       //order status check(if not placed then no cancel)
-      if(order.orderStatus !== 'placed'){
+      if(order.orderStatus !== 'placed' || order.orderStatus == 'delivered'){
         return ctx.badRequest('Order cancellation not allowed')
       }
 
