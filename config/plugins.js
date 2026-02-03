@@ -1,4 +1,5 @@
 module.exports = ({ env }) => ({
+
   email: {
     provider: 'nodemailer',
     providerOptions: {
@@ -15,4 +16,14 @@ module.exports = ({ env }) => ({
       defaultReplyTo: 'support@mini-ecommerce.com',
     },
   },
+
+
+    'users-permissions':{
+      config:{
+        jwt: {
+          expiresIn: '2d'
+        }
+      }
+    }
+  
 });
